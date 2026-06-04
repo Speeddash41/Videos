@@ -1,0 +1,28 @@
+// frontend/pages/index.js
+import { useEffect, useState } from "react";
+
+export default function Home() {
+  const [videos, setVideos] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3001/videos")
+      .then(res => res.json())
+      .then(setVideos);
+  }, []);
+
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl">Meus Vídeos</h1>
+
+      <div className="grid grid-cols-3 gap-4 mt-4">
+        {videos.map(v => (
+          <div key={v}>
+            <video controls width="100%">
+              <source src={`http://localhost:3001/video/${v}`} />
+            </video>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
